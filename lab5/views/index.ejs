@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<section class="hero text-center">
+  <h1>Find words worth remembering</h1>
+  <p class="lead">Search famous quotes by keyword, category, author, or likes.</p>
+</section>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <form action="/searchByKeyword" class="card search-card card-body h-100">
+      <h2 class="h5"><i class="bi bi-search"></i> By Keyword</h2>
+      <input type="text" name="keyword" class="form-control mb-3" placeholder="e.g. life, success, world" required>
+      <button class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <form action="/searchByCategory" class="card search-card card-body h-100">
+      <h2 class="h5"><i class="bi bi-tags"></i> By Category</h2>
+      <select name="category" class="form-select mb-3" required>
+        <option value="">Select a category</option>
+        <% for (let c of categories) { %>
+          <option><%= c.category %></option>
+        <% } %>
+      </select>
+      <button class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <form action="/searchByAuthor" class="card search-card card-body h-100">
+      <h2 class="h5"><i class="bi bi-person"></i> By Author</h2>
+      <select name="authorId" class="form-select mb-3" required>
+        <option value="">Select an author</option>
+        <% for (let a of authors) { %>
+          <option value="<%= a.author_id %>"><%= a.first_name %> <%= a.last_name %></option>
+        <% } %>
+      </select>
+      <button class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <form action="/searchByLikes" class="card search-card card-body h-100">
+      <h2 class="h5"><i class="bi bi-heart"></i> By Likes</h2>
+      <div class="d-flex gap-2 mb-3">
+        <input type="number" name="minLikes" class="form-control" placeholder="Min" min="0" required>
+        <input type="number" name="maxLikes" class="form-control" placeholder="Max" min="0" required>
+      </div>
+      <button class="btn btn-primary">Search</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

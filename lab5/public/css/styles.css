@@ -1,0 +1,43 @@
+:root {
+  --cream: #faf6ef;
+  --ink: #1f2a44;
+  --accent: #c8553d;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+.navbar, .site-footer { background: var(--ink); color: var(--cream); }
+.navbar-brand { color: var(--cream) !important; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+.navbar-brand .bi, .search-card .bi, .likes { color: var(--accent); }
+.site-footer { text-align: center; padding: 1.25rem; margin-top: 2rem; }
+
+.hero { padding: 3rem 1rem 2.5rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; }
+
+.search-card, .quote-card { border: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(31, 42, 68, 0.08); }
+.search-card { transition: transform 0.2s; }
+.search-card:hover { transform: translateY(-3px); }
+.quote-card { border-left: 5px solid var(--accent); }
+
+.btn-primary { background: var(--ink); border-color: var(--ink); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-outline-primary { color: var(--ink); border-color: var(--ink); }
+.btn-outline-primary:hover { background: var(--ink); border-color: var(--ink); }
+
+.quote-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; }
+.quote-text::before { content: "\201C"; color: var(--accent); font-size: 2rem; margin-right: 4px; }
+.author-link { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px dotted var(--accent); }
+.author-link:hover { color: var(--accent); }
+.category-badge { background: #e9e2d6; color: var(--ink); }
+.likes { margin-left: 8px; font-weight: 600; }
+
+.author-portrait { width: 100%; max-width: 220px; border-radius: 12px; }

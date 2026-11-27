@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1"><%= title %></h1>
+    <p class="text-muted mb-0"><%= quotes.length %> quote(s) found</p>
+  </div>
+  <a href="/" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> New search</a>
+</div>
+
+<% for (let q of quotes) { %>
+  <div class="card quote-card card-body mb-3">
+    <blockquote class="quote-text"><%= q.quote %></blockquote>
+    <div class="d-flex justify-content-between align-items-center">
+      <a href="#" class="author-link" data-author-id="<%= q.author_id %>">&mdash; <%= q.first_name %> <%= q.last_name %></a>
+      <div>
+        <span class="badge category-badge"><%= q.category %></span>
+        <span class="likes"><i class="bi bi-heart-fill"></i> <%= q.likes %></span>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<div class="modal fade" id="authorModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="authorName"></h2>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row g-4">
+        <div class="col-md-4 text-center"><img id="authorPortrait" class="author-portrait" alt="Author portrait"></div>
+        <div class="col-md-8" id="authorInfo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
