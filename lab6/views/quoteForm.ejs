@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="card form-card mx-auto">
+  <div class="card-body">
+    <h1 class="page-title mb-4"><%= heading %></h1>
+
+    <form action="<%= action %>" method="post">
+      <% if (quote.quote_id) { %>
+        <input type="hidden" name="quote_id" value="<%= quote.quote_id %>">
+      <% } %>
+
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Quote</label>
+          <textarea name="quote" class="form-control" rows="3" maxlength="200" required><%= quote.quote %></textarea>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Author</label>
+          <select name="author_id" class="form-select" required>
+            <option value="">Select an author</option>
+            <% for (let a of authors) { %>
+              <option value="<%= a.author_id %>" <%= a.author_id === quote.author_id ? 'selected' : '' %>><%= a.first_name %> <%= a.last_name %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Category</label>
+          <select name="category" class="form-select" required>
+            <option value="">Select a category</option>
+            <% for (let c of categories) { %>
+              <option <%= c.category === quote.category ? 'selected' : '' %>><%= c.category %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Likes</label>
+          <input type="number" name="likes" class="form-control" min="0" value="<%= quote.likes %>" required>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button>
+        <a href="/quotes" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

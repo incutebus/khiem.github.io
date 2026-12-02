@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="card form-card mx-auto">
+  <div class="card-body">
+    <h1 class="page-title mb-4"><%= heading %></h1>
+
+    <form action="<%= action %>" method="post">
+      <% if (author.author_id) { %>
+        <input type="hidden" name="author_id" value="<%= author.author_id %>">
+      <% } %>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">First Name</label>
+          <input type="text" name="first_name" class="form-control" maxlength="25" value="<%= author.first_name %>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Last Name</label>
+          <input type="text" name="last_name" class="form-control" maxlength="25" value="<%= author.last_name %>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" name="dob" class="form-control" value="<%= author.dob %>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Date of Death <span class="text-muted">(leave empty if living)</span></label>
+          <input type="date" name="dod" class="form-control" value="<%= author.dod %>">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Sex</label>
+          <select name="sex" class="form-select" required>
+            <option value="">Select</option>
+            <option value="M" <%= author.sex === 'M' ? 'selected' : '' %>>Male</option>
+            <option value="F" <%= author.sex === 'F' ? 'selected' : '' %>>Female</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Profession</label>
+          <input type="text" name="profession" class="form-control" maxlength="50" value="<%= author.profession %>" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Country</label>
+          <input type="text" name="country" class="form-control" maxlength="25" value="<%= author.country %>" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Portrait URL</label>
+          <input type="url" name="portrait" class="form-control" maxlength="200" value="<%= author.portrait %>" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Biography</label>
+          <textarea name="biography" class="form-control" rows="5" maxlength="500" required><%= author.biography %></textarea>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button>
+        <a href="/authors" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
